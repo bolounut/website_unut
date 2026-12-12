@@ -1,0 +1,58 @@
+# Konfigurasi editor Pages CMS (app.pagescms.org). Nama field harus sama dengan yang dipakai _layouts.
+media:
+  input: assets/uploads
+  output: /website_unut/assets/uploads
+
+content:
+  - name: tulisan
+    label: Tulisan
+    type: collection
+    path: _tulisan
+    filename: '{primary}.md'
+    view: { primary: title, fields: [title, jenis, date, published], sort: [date], default: { sort: date, order: desc } }
+    fields:
+      - { name: title, label: Judul, type: string, required: true }
+      - { name: title_en, label: Judul (Inggris), type: string }
+      - name: jenis
+        label: Jenis
+        type: select
+        required: true
+        options: { values: [opini, puisi, cerpen, catatan] }
+      - { name: date, label: Tanggal, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: ringkasan, label: Ringkasan, type: text }
+      - { name: ringkasan_en, label: Ringkasan (Inggris), type: text }
+      - { name: keterangan, label: 'Keterangan, mis. 6 menit baca', type: string }
+      - { name: keterangan_en, label: Keterangan (Inggris), type: string }
+      - { name: gambar, label: Gambar, type: image }
+      - { name: published, label: Terbitkan, type: boolean, default: false }
+      - { name: body, label: Isi, type: rich-text }
+      - { name: body_en, label: Isi (Inggris), type: rich-text }
+
+  - name: bab
+    label: Bab novel
+    type: collection
+    path: _bab
+    filename: '{fields.nomor}.md'
+    view: { primary: title, fields: [nomor, title, terbit], sort: [nomor] }
+    fields:
+      - { name: nomor, label: Nomor bab, type: number, required: true }
+      - { name: title, label: Judul, type: string, required: true }
+      - { name: title_en, label: Judul (Inggris), type: string }
+      - { name: terbit, label: Terbitkan, type: boolean, default: false }
+      - { name: body, label: Isi, type: rich-text }
+      - { name: body_en, label: Isi (Inggris), type: rich-text }
+
+  - name: art
+    label: Art
+    type: collection
+    path: _art
+    filename: '{primary}.md'
+    view: { primary: title, fields: [title, date, published], sort: [date], default: { sort: date, order: desc } }
+    fields:
+      - { name: title, label: Judul, type: string, required: true }
+      - { name: title_en, label: Judul (Inggris), type: string }
+      - { name: gambar, label: Gambar, type: image, required: true }
+      - { name: keterangan, label: Keterangan, type: string }
+      - { name: keterangan_en, label: Keterangan (Inggris), type: string }
+      - { name: date, label: Tanggal, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: published, label: Terbitkan, type: boolean, default: false }
