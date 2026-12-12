@@ -10,6 +10,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ '/assets/' | append: page.css | append: '.css' | relative_url }}" />
+  {% if page.css == "home" %}
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Outfit:wght@300;400&display=swap" rel="stylesheet" />
+  <script>
+    // dipasang sebelum halaman tampil supaya mode malam tidak berkedip putih
+    (function () {
+      var t; try { t = localStorage.getItem("tema"); } catch (e) {}
+      document.documentElement.dataset.tema = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "malam" : "siang");
+    })();
+  </script>
+  {% endif %}
 </head>
 <body>
 {{ content }}
