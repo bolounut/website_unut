@@ -86,57 +86,8 @@ css: home
         </div>
 
         <div class="cards">
-          <article class="card">
-            <div class="card-tag tag-opini">
-              <span data-lang-inline="id">Opini</span><span data-lang-inline="en">Opinion</span>
-            </div>
-            <h3>
-              <a href="{{ '/karya/ketika-sunyi-lebih-jujur.html' | relative_url }}" data-lang-content="id">Ketika sunyi lebih jujur daripada keramaian</a>
-              <a href="{{ '/karya/ketika-sunyi-lebih-jujur.html' | relative_url }}" data-lang-content="en">When silence is more honest than noise</a>
-            </h3>
-            <p data-lang-content="id">Sebuah catatan tentang cara manusia menyembunyikan luka di balik jadwal, tawa, dan notifikasi.</p>
-            <p data-lang-content="en">A note on how humans hide their wounds behind schedules, laughter, and notifications.</p>
-            <div class="meta">
-              <span data-lang-content="id">6 menit baca</span>
-              <span data-lang-content="en">6 min read</span>
-              <span>15 Mei 2026</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-tag tag-puisi">
-              <span data-lang-inline="id">Puisi</span><span data-lang-inline="en">Poetry</span>
-            </div>
-            <h3>
-              <a href="{{ '/karya/di-meja-tempat-hujan.html' | relative_url }}" data-lang-content="id">Di meja tempat hujan belajar mengeja namamu</a>
-              <a href="{{ '/karya/di-meja-tempat-hujan.html' | relative_url }}" data-lang-content="en">At the table where rain learns to spell your name</a>
-            </h3>
-            <p data-lang-content="id">Puisi tentang rindu yang datang tidak seperti petir, melainkan seperti lampu yang lupa dimatikan.</p>
-            <p data-lang-content="en">A poem about longing that comes not like lightning, but like a lamp someone forgot to turn off.</p>
-            <div class="meta">
-              <span data-lang-content="id">Puisi bebas</span>
-              <span data-lang-content="en">Free verse</span>
-              <span>Featured</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-tag tag-cerita">
-              <span data-lang-inline="id">Cerpen</span><span data-lang-inline="en">Short Story</span>
-            </div>
-            <h3>
-              <a href="{{ '/karya/teddy-bear-di-jendela.html' | relative_url }}" data-lang-content="id">Teddy bear di jendela lantai dua</a>
-              <a href="{{ '/karya/teddy-bear-di-jendela.html' | relative_url }}" data-lang-content="en">The teddy bear by the second floor window</a>
-            </h3>
-            <p data-lang-content="id">Cerita hangat tentang seorang gadis, rumah lama, dan benda kecil yang menyimpan rahasia keluarga.</p>
-            <p data-lang-content="en">A warm story about a girl, an old house, and tiny objects that hold family secrets.</p>
-            <div class="meta">
-              <span data-lang-content="id">Fiksi domestik</span>
-              <span data-lang-content="en">Domestic fiction</span>
-              <span data-lang-content="id">8 menit baca</span>
-              <span data-lang-content="en">8 min read</span>
-            </div>
-          </article>
+          {% assign daftar = site.tulisan | sort: "date" | reverse %}
+          {% for t in daftar %}{% include kartu.html t=t %}{% endfor %}
 
           <article class="card">
             <div class="card-tag tag-art">Art</div>
@@ -165,23 +116,6 @@ css: home
             <div class="meta">
               <span>Chapter series</span>
               <span>Coming soon</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-tag tag-opini">
-              <span data-lang-inline="id">Catatan</span><span data-lang-inline="en">Notes</span>
-            </div>
-            <h3>
-              <a href="{{ '/karya/catatan.html' | relative_url }}" data-lang-content="id">Menulis sebagai cara pulang ke diri sendiri</a>
-              <a href="{{ '/karya/catatan.html' | relative_url }}" data-lang-content="en">Writing as a way back to yourself</a>
-            </h3>
-            <p data-lang-content="id">Kolom refleksi personal untuk pengalaman batin dan pandangan kecil yang ingin tinggal lebih lama.</p>
-            <p data-lang-content="en">A personal reflection column for inner experiences and small thoughts that want to linger.</p>
-            <div class="meta">
-              <span>Personal note</span>
-              <span data-lang-content="id">5 menit baca</span>
-              <span data-lang-content="en">5 min read</span>
             </div>
           </article>
         </div>

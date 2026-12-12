@@ -10,6 +10,12 @@ kramdown:
   input: GFM
   hard_wrap: true
 exclude: [test, README.md, vendor]
+collections:
+  tulisan:
+    output: true
+    permalink: /karya/:name.html
 defaults:
+  - scope: { path: "", type: tulisan }
+    values: { layout: tulisan }
   - scope: { path: "" }
     values: { image: /assets/avatar.jpg }

@@ -1,6 +1,22 @@
 #!/bin/sh
 # Jalankan: podman run --rm -v "$PWD":/site -w /site unut-jekyll sh test/check.sh
 set -eu
+# fixture sementara, dihapus saat selesai
+bersih() { rm -f _tulisan/zz-uji.md _tulisan/zz-draf.md; }
+trap bersih EXIT
+mkdir -p _tulisan
+cat > _tulisan/zz-uji.md <<'MD'
+---
+title: 'Uji: "kutip" <b>'
+jenis: puisi
+date: 2099-01-01
+gambar: /website_unut/assets/uploads/uji.jpg
+published: true
+---
+baris satu
+baris dua
+MD
+printf -- '---\ntitle: Draf\njenis: opini\ndate: 2026-01-01\npublished: false\n---\nrahasia\n' > _tulisan/zz-draf.md
 jekyll build --strict_front_matter
 has()  { grep -q -- "$2" "_site/$1" || { echo "GAGAL: $1 tidak berisi $2"; exit 1; }; }
 gone() { [ ! -e "_site/$1" ] || { echo "GAGAL: $1 seharusnya tidak ada"; exit 1; }; }
@@ -10,4 +26,12 @@ has 404.html 'href="/website_unut/'
 has assets/lang.js 'localStorage'
 has sitemap.xml '/website_unut/'
 gone test
+for s in ketika-sunyi-lebih-jujur di-meja-tempat-hujan teddy-bear-di-jendela catatan; do [ -f "_site/karya/$s.html" ] || { echo "GAGAL: karya/$s.html hilang"; exit 1; }; done
+has karya/zz-uji.html 'baris satu<br'
+has karya/zz-uji.html '&lt;b&gt;'
+has karya/zz-uji.html 'src="/website_unut/assets/uploads/uji.jpg"'
+has karya/zz-uji.html '1 Januari 2099'
+has index.html 'karya/zz-uji.html'
+gone karya/zz-draf.html
+if grep -q zz-draf _site/index.html _site/sitemap.xml; then echo "GAGAL: draf bocor"; exit 1; fi
 echo OK

@@ -1,0 +1,19 @@
+{% assign t = include.t %}
+<article class="card">
+  <div class="card-tag {% case t.jenis %}{% when "puisi" %}tag-puisi{% when "cerpen" %}tag-cerita{% else %}tag-opini{% endcase %}">
+    {% include jenis.html jenis=t.jenis %}
+  </div>
+  <h3>
+    <a href="{{ t.url | relative_url }}" data-lang-content="id">{{ t.title | escape }}</a>
+    <a href="{{ t.url | relative_url }}" data-lang-content="en">{{ t.title_en | default: t.title | escape }}</a>
+  </h3>
+  <p data-lang-content="id">{{ t.ringkasan | escape }}</p>
+  <p data-lang-content="en">{{ t.ringkasan_en | default: t.ringkasan | escape }}</p>
+  <div class="meta">
+    {% if t.keterangan and t.keterangan != "" %}
+    <span data-lang-content="id">{{ t.keterangan | escape }}</span>
+    <span data-lang-content="en">{{ t.keterangan_en | default: t.keterangan | escape }}</span>
+    {% endif %}
+    <span>{% include tanggal.html tanggal=t.date %}</span>
+  </div>
+</article>
