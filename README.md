@@ -1,48 +1,51 @@
-# Nisrina Fatinawati — GitHub Pages Ready
+# NisrinArt
 
-Folder ini sudah disiapkan supaya bisa langsung di-upload ke repository GitHub dan dipublish via GitHub Pages.
+Website tulisan Nisrina Fatinawati. Live di https://bolounut.github.io/website_unut/
+
+Situs statis yang dibangun otomatis oleh Jekyll bawaan GitHub Pages. Setiap perubahan di branch `main` langsung terbit dalam beberapa menit.
+
+## Menulis (untuk Nisrina)
+
+1. Buka https://app.pagescms.org dan masuk dengan email yang diundang.
+2. Pilih **Tulisan**, **Bab novel**, atau **Art**, lalu buat entri baru.
+3. Isi judul dan isinya. Versi Inggris boleh dikosongkan.
+4. Nyalakan **Terbitkan**, lalu simpan. Tunggu beberapa menit.
+
+Selama **Terbitkan** mati, tulisan tidak tampil di website. Repo ini publik, jadi draf tetap bisa dibaca orang yang membuka GitHub.
+
+Jangan mengetik `{{` atau `{%` di judul maupun isi. Jekyll membacanya sebagai perintah, dan website bisa berhenti diperbarui.
+
+## Memasang editor (sekali saja)
+
+1. Pemilik repo memasang GitHub App Pages CMS di akunnya, untuk repo ini.
+2. Kolaborator dengan akses tulis masuk ke https://app.pagescms.org dengan GitHub, buka repo ini, lalu undang email Nisrina.
+
+Konfigurasi editor ada di `.pages.yml`. Kalau menambah field, samakan dengan yang dipakai di `_layouts/` dan `_includes/`.
 
 ## Struktur
 
+| Folder | Isi |
+|---|---|
+| `_tulisan/` | opini, puisi, cerpen, catatan |
+| `_bab/` | bab novel |
+| `_art/` | karya gambar |
+| `assets/uploads/` | gambar yang diunggah lewat editor |
+| `_layouts/`, `_includes/` | kerangka halaman |
+
+## Tes lokal
+
+Butuh image berisi gem `github-pages`:
+
 ```bash
-nisrina-github-pages/
-├── index.html
-├── .nojekyll
-├── README.md
-└── karya/
-    ├── ketika-sunyi-lebih-jujur.html
-    ├── di-meja-tempat-hujan.html
-    └── teddy-bear-di-jendela.html
+printf 'FROM docker.io/library/ruby:3.3\nRUN gem install github-pages webrick\nENV LANG=C.UTF-8\n' | podman build -t unut-jekyll -f - .
 ```
 
-## Langkah upload ke GitHub Pages
+```bash
+podman run --rm -v "$PWD":/site -w /site unut-jekyll sh test/check.sh
+```
 
-1. Buat repository baru di GitHub, misalnya: `nisrina-fatinawati`.
-2. Upload semua isi folder ini ke root repository.
-3. Pastikan file utama bernama `index.html`.
-4. Buka repository di GitHub.
-5. Masuk ke **Settings**.
-6. Klik **Pages** di sidebar.
-7. Pada **Build and deployment**, pilih:
-   - **Source:** `Deploy from a branch`
-   - **Branch:** `main`
-   - **Folder:** `/ (root)`
-8. Klik **Save**.
-9. Tunggu beberapa menit sampai GitHub selesai deploy.
-10. Website akan live di URL seperti:
-    `https://username.github.io/nisrina-fatinawati/`
+Untuk melihat situsnya di http://localhost:4000/website_unut/
 
-## Kenapa ada file .nojekyll?
-
-File `.nojekyll` dipakai supaya GitHub Pages tidak mencoba memproses situs ini dengan Jekyll. Ini aman dan cocok untuk static HTML biasa.
-
-## Kalau nanti mau custom domain
-
-Bisa ditambahkan setelah website live lewat menu:
-**Settings → Pages → Custom domain**
-
-## Catatan penting
-
-- File homepage harus tetap bernama `index.html`.
-- Semua link internal di website ini sudah disusun agar cocok untuk GitHub Pages versi project site.
-- Kalau nanti mau tambah artikel baru, cukup duplikasi file HTML di folder `karya/`, lalu tambahkan link-nya di `index.html`.
+```bash
+podman run --rm -p 127.0.0.1:4000:4000 -v "$PWD":/site -w /site unut-jekyll jekyll serve --host 0.0.0.0
+```
