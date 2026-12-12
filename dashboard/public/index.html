@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Meja tulis</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&family=Outfit:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root { --dasar: #fbf8fa; --tinta: #2c2433; --redup: #6d6077; --garis: rgba(44,36,51,.14); --aksen: #b8577f; color-scheme: light; }
+:root[data-tema="malam"] { --dasar: #191730; --tinta: #e9e4f2; --redup: #aaa2bf; --garis: rgba(233,228,242,.16); --aksen: #e7a9c5; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--dasar); color: var(--tinta); font: 300 1.0625rem/1.6 Outfit, system-ui, sans-serif; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--aksen); outline-offset: 3px; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { font-weight: 400; font-size: .9rem; background: none; border: 1px solid var(--garis); border-radius: 99px; min-height: 2.75rem; padding: 0 1rem; cursor: pointer; white-space: nowrap; }
+button:hover { border-color: var(--tinta); }
+.utama { background: var(--tinta); border-color: var(--tinta); color: var(--dasar); }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; width: min(100% - 2rem, 64rem); margin-inline: auto; padding-block: 1rem; }
+header div { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.merek { font: 400 1.35rem Newsreader, Georgia, serif; }
+#status { color: var(--redup); font-size: .9rem; }
+main { width: min(100% - 2.5rem, 42rem); margin: 0 auto; padding-block: 2rem 8rem; }
+h1 { font: 300 clamp(2.2rem, 6vw, 3.2rem)/1.15 Newsreader, Georgia, serif; }
+
+.tab { display: flex; gap: 1.5rem; margin-top: 2rem; border-bottom: 1px solid var(--garis); }
+.tab button { border: 0; border-radius: 0; padding: 0 0 .25rem; color: var(--redup); border-bottom: 2px solid transparent; }
+.tab button[aria-selected="true"] { color: var(--tinta); border-bottom-color: var(--tinta); }
+.baris { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--garis); border-radius: 0; padding: 1.5rem 0; white-space: normal; }
+.baris strong { display: block; font: 400 1.5rem/1.3 Newsreader, Georgia, serif; }
+.baris span { color: var(--redup); }
+.kosong { padding: 3rem 0; color: var(--redup); }
+
+[contenteditable] { outline: none; overflow-wrap: break-word; }
+[contenteditable]:empty::before { content: attr(data-isi); color: var(--redup); opacity: .7; }
+#judul { margin-bottom: 1.5rem; }
+#isi { font: 400 1.3rem/1.8 Newsreader, Georgia, serif; min-height: 40vh; }
+#isi > * { margin-bottom: 1.25rem; }
+#isi h2 { font-weight: 400; font-size: 1.8rem; line-height: 1.3; }
+#isi blockquote { border-left: 2px solid var(--aksen); padding-left: 1.25rem; font-style: italic; }
+#isi img { max-width: 100%; border-radius: 1rem; display: block; }
+.tambah { width: 2.75rem; padding: 0; font-size: 1.5rem; margin-bottom: 1.5rem; }
+
+#format { position: absolute; z-index: 5; display: flex; gap: .25rem; padding: .35rem; border-radius: 99px; background: var(--tinta); }
+#format button { border: 0; color: var(--dasar); min-width: 2.75rem; }
+
+dialog { margin: auto; width: min(100% - 2rem, 30rem); border: 1px solid var(--garis); border-radius: 1.5rem; padding: 2rem; background: var(--dasar); color: var(--tinta); }
+dialog::backdrop { background: rgba(25,23,48,.55); backdrop-filter: blur(6px); }
+dialog h2 { font: 300 1.8rem Newsreader, Georgia, serif; margin-bottom: 1rem; }
+label { display: block; margin-top: 1rem; font-size: .9rem; color: var(--redup); }
+select, textarea, input[type="file"] { width: 100%; margin-top: .35rem; background: none; border: 1px solid var(--garis); border-radius: .75rem; padding: .65rem .8rem; color: var(--tinta); }
+select option { color: #2c2433; }
+.aksi { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1.5rem; }
+.catatan { font-size: .85rem; color: var(--redup); margin-top: 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <div><span class="merek">Meja tulis</span><span id="status" role="status"></span></div>
+  <div>
+    <button type="button" id="tema">Ganti tema</button>
+    <button type="button" id="kembali" hidden>Tulisanku</button>
+    <button type="button" id="tarik" hidden>Tarik dari website</button>
+    <button type="button" id="terbitkan" class="utama" hidden>Terbitkan</button>
+    <button type="button" id="baru" class="utama">Tulis baru</button>
+  </div>
+</header>
+
+<main>
+  <section id="daftar">
+    <h1>Halo, Nisrina</h1>
+    <div class="tab" role="tablist">
+      <button type="button" role="tab" data-tab="draf">Draf</button>
+      <button type="button" role="tab" data-tab="terbit">Terbit</button>
+    </div>
+    <div id="baris"></div>
+  </section>
+
+  <section id="editor" hidden>
+    <h1 id="judul" contenteditable="plaintext-only" data-isi="Judul" aria-label="Judul"></h1>
+    <button type="button" class="tambah" id="gambar" aria-label="Sisipkan gambar" title="Sisipkan gambar">+</button>
+    <input type="file" id="berkas" accept="image/*" hidden>
+    <div id="isi" contenteditable="true" data-isi="Tulis ceritamu..." aria-label="Isi tulisan" role="textbox" aria-multiline="true"></div>
+  </section>
+</main>
+
+<div id="format" hidden role="toolbar" aria-label="Format teks">
+  <button type="button" data-cmd="bold" aria-label="Tebal"><b>B</b></button>
+  <button type="button" data-cmd="italic" aria-label="Miring"><i>I</i></button>
+  <button type="button" data-blok="h2">Subjudul</button>
+  <button type="button" data-blok="blockquote">Kutipan</button>
+  <button type="button" data-blok="p">Biasa</button>
+</div>
+
+<dialog id="lembar" aria-labelledby="lembarJudul">
+  <form method="dialog">
+    <h2 id="lembarJudul">Siap diterbitkan?</h2>
+    <label>Jenis tulisan
+      <select id="jenis"><option value="opini">Opini</option><option value="puisi">Puisi</option><option value="cerpen">Cerpen</option><option value="catatan">Catatan</option></select>
+    </label>
+    <label>Ringkasan untuk beranda<textarea id="ringkasan" rows="3" maxlength="180"></textarea></label>
+    <p class="catatan" id="lama"></p>
+    <p class="catatan">Muncul di website dalam beberapa menit. Semua orang bisa membacanya.</p>
+    <div class="aksi"><button value="batal">Batal</button><button value="terbit" class="utama">Terbitkan sekarang</button></div>
+  </form>
+</dialog>
+
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var akar = document.documentElement, tab = "draf";
+var aktif = null, ubahan = false, jeda, antre = Promise.resolve();
+var simpanan = {}; // dokumen yang dibuka di sesi ini; daftar dari server bisa telat sekitar semenit
+akar.dataset.tema = matchMedia("(prefers-color-scheme: dark)").matches ? "malam" : "siang";
+document.execCommand("defaultParagraphSeparator", false, "p");
+
+function status(s) { $("status").textContent = s; }
+function api(method, path, body) {
+  return fetch("/api/tulisan" + path, { method: method, headers: body ? { "Content-Type": "application/json" } : {}, body: body && JSON.stringify(body) })
+    .catch(function () { throw new Error("Tidak tersambung. Cek internet."); })
+    .then(function (r) {
+      return r.json().catch(function () { throw new Error("Sesi habis. Salin tulisanmu, lalu muat ulang halaman."); })
+        .then(function (d) { if (!r.ok) throw new Error(d.pesan); return d; });
+    });
+}
+
+function ambilLayar() {
+  aktif.judul = $("judul").textContent.trim();
+  aktif.isi = $("isi").innerHTML;
+}
+function diketik() {
+  ubahan = true; status("Menyimpan...");
+  clearTimeout(jeda); jeda = setTimeout(simpan, 2000);
+}
+// permintaan diantrekan supaya simpan lama tidak menimpa yang baru
+function simpan() {
+  clearTimeout(jeda);
+  if (!aktif || !ubahan) return antre;
+  ambilLayar(); ubahan = false; aktif.diubah = Date.now();
+  var t = aktif; simpanan[t.id] = t;
+  antre = antre.then(function () { return api("PUT", "/" + t.id, t); })
+    .then(function () { if (aktif === t && !ubahan) status("Tersimpan"); })
+    .catch(function (e) { if (aktif === t) ubahan = true; status("Belum tersimpan. " + e.message); });
+  return antre;
+}
+addEventListener("beforeunload", function (e) { if (ubahan) e.preventDefault(); });
+
+function gambarDaftar(dariServer) {
+  var semua = {};
+  dariServer.forEach(function (t) { semua[t.id] = t; });
+  Object.keys(simpanan).forEach(function (id) { semua[id] = simpanan[id]; });
+  var isiTab = Object.keys(semua).map(function (id) { return semua[id]; })
+    .filter(function (t) { return (t.status || "draf") === tab; })
+    .sort(function (a, b) { return b.diubah - a.diubah; });
+  $("baris").replaceChildren.apply($("baris"), isiTab.map(function (t) {
+    var b = document.createElement("button"), j = document.createElement("strong"), k = document.createElement("span");
+    b.type = "button"; b.className = "baris";
+    j.textContent = t.judul || "Tanpa judul";
+    k.textContent = "Diubah " + new Date(t.diubah).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+    b.append(j, k);
+    b.onclick = function () {
+      if (simpanan[t.id]) return buka(simpanan[t.id]);
+      status("Membuka...");
+      api("GET", "/" + t.id).then(function (d) { simpanan[d.id] = d; buka(d); }).catch(function (e) { status(e.message); });
+    };
+    return b;
+  }));
+  if (!isiTab.length) {
+    var p = document.createElement("p"); p.className = "kosong";
+    p.textContent = tab === "draf" ? "Belum ada draf. Tekan Tulis baru untuk mulai." : "Belum ada tulisan yang terbit.";
+    $("baris").append(p);
+  }
+}
+
+function tampilDaftar(pesan) {
+  aktif = null;
+  $("editor").hidden = $("terbitkan").hidden = $("tarik").hidden = $("kembali").hidden = $("format").hidden = true;
+  $("daftar").hidden = $("baru").hidden = false;
+  document.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === tab); });
+  status("Memuat...");
+  api("GET", "").then(function (d) { if (!aktif) { gambarDaftar(d); status(pesan || ""); } })
+    .catch(function (e) { gambarDaftar([]); status(e.message); });
+}
+
+function tombol() {
+  $("tarik").hidden = aktif.status !== "terbit";
+  $("terbitkan").textContent = aktif.status === "terbit" ? "Perbarui" : "Terbitkan";
+}
+function buka(t) {
+  aktif = t; ubahan = false;
+  $("judul").textContent = t.judul || "";
+  $("isi").innerHTML = t.isi || ""; // sudah disaring server
+  $("daftar").hidden = $("baru").hidden = true;
+  $("editor").hidden = $("terbitkan").hidden = $("kembali").hidden = false;
+  tombol(); status("");
+  $("judul").focus();
+}
+
+$("baru").onclick = function () { buka({ id: crypto.randomUUID(), status: "draf", isi: "" }); };
+$("kembali").onclick = function () { if (ubahan) simpan(); antre.then(function () { if (!ubahan) tampilDaftar(); }); };
+document.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { tab = b.dataset.tab; tampilDaftar(); }; });
+$("tema").onclick = function () { akar.dataset.tema = akar.dataset.tema === "malam" ? "siang" : "malam"; };
+$("judul").oninput = $("isi").oninput = diketik;
+$("judul").onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); $("isi").focus(); } };
+// tempel sebagai teks polos, supaya HTML asing tidak ikut masuk
+$("isi").onpaste = function (e) { e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain")); };
+
+$("gambar").onclick = function () { $("berkas").click(); };
+$("berkas").onchange = function () {
+  var f = this.files[0], t = aktif; this.value = "";
+  if (!f) return;
+  createImageBitmap(f).then(function (b) {
+    var k = Math.min(1, 1600 / Math.max(b.width, b.height)), c = document.createElement("canvas");
+    c.width = Math.round(b.width * k); c.height = Math.round(b.height * k);
+    var x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height);
+    if (aktif !== t) return;
+    var img = new Image(); img.src = c.toDataURL("image/jpeg", .82); img.alt = f.name;
+    var p = document.createElement("p"), sesudah = document.createElement("p");
+    p.append(img); sesudah.append(document.createElement("br"));
+    $("isi").append(p, sesudah); diketik();
+  }).catch(function () { status("Gambar ini tidak bisa dibaca. Coba JPG atau PNG."); });
+};
+
+document.addEventListener("selectionchange", function () {
+  var s = getSelection(), bar = $("format");
+  if (!aktif || s.isCollapsed || !$("isi").contains(s.anchorNode)) { bar.hidden = true; return; }
+  var k = s.getRangeAt(0).getBoundingClientRect();
+  bar.hidden = false;
+  bar.style.top = Math.max(8, k.top + scrollY - bar.offsetHeight - 10) + "px";
+  bar.style.left = Math.max(8, Math.min(k.left + k.width / 2 - bar.offsetWidth / 2, akar.clientWidth - bar.offsetWidth - 8)) + "px";
+});
+$("format").onmousedown = function (e) { e.preventDefault(); };
+$("format").onclick = function (e) {
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.cmd) document.execCommand(b.dataset.cmd);
+  else document.execCommand("formatBlock", false, b.dataset.blok);
+  diketik();
+};
+
+function kirim(aksi, sukses) {
+  var t = aktif;
+  ambilLayar(); clearTimeout(jeda); ubahan = false; simpanan[t.id] = t;
+  $("terbitkan").disabled = $("tarik").disabled = true; status("Mengirim...");
+  antre = antre.then(function () { return api("POST", "/" + t.id + aksi, t); })
+    .then(function (d) { t.status = d.status; t.diubah = Date.now(); tab = d.status; tampilDaftar(sukses); })
+    .catch(function (e) { status(e.message); })
+    .then(function () { $("terbitkan").disabled = $("tarik").disabled = false; });
+}
+$("tarik").onclick = function () {
+  if (confirm("Tarik tulisan ini dari website? Drafnya tetap ada.")) kirim("/tarik", "Ditarik. Hilang dari website dalam beberapa menit.");
+};
+$("terbitkan").onclick = function () {
+  var teks = $("isi").innerText.trim();
+  if (!$("judul").textContent.trim() || !teks) { status("Isi judul dan tulisan dulu"); return; }
+  $("jenis").value = aktif.jenis || "opini";
+  $("ringkasan").value = aktif.ringkasan || teks.split("\n")[0].slice(0, 180);
+  $("lama").textContent = "Perkiraan " + Math.max(1, Math.round(teks.split(/\s+/).length / 200)) + " menit baca.";
+  $("lembar").returnValue = "";
+  $("lembar").showModal();
+};
+$("lembar").onclose = function () {
+  if (this.returnValue !== "terbit") return;
+  aktif.jenis = $("jenis").value; aktif.ringkasan = $("ringkasan").value;
+  kirim("/terbit", "Terkirim, muncul di website dalam beberapa menit.");
+};
+
+tampilDaftar();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+name = "meja-tulis"
+main = "src/index.js"
+compatibility_date = "2026-07-01"
+preview_urls = false
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Isi setelah langkah di README. Tanpa TEAM dan AUD, API menolak semua orang.
+[vars]
+REPO = "bolounut/website_unut"
+TEAM = ""
+AUD = ""
+
+[[kv_namespaces]]
+binding = "DRAF"
+id = "ISI_DENGAN_ID_KV"
