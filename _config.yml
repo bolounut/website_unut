@@ -11,11 +11,18 @@ kramdown:
   hard_wrap: true
 exclude: [test, README.md, vendor]
 collections:
+  bab:
+    output: true
+    permalink: /novel/:name.html
+  art:
+    output: false
   tulisan:
     output: true
     permalink: /karya/:name.html
 defaults:
   - scope: { path: "", type: tulisan }
     values: { layout: tulisan }
+  - scope: { path: "", type: bab }
+    values: { layout: bab }
   - scope: { path: "" }
     values: { image: /assets/avatar.jpg }

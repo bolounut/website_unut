@@ -34,4 +34,8 @@ has karya/zz-uji.html '1 Januari 2099'
 has index.html 'karya/zz-uji.html'
 gone karya/zz-draf.html
 if grep -q zz-draf _site/index.html _site/sitemap.xml; then echo "GAGAL: draf bocor"; exit 1; fi
+has karya/novel.html 'Tanah yang ingat nama kita'
+if grep -q 'href="/website_unut/novel/1.html"' _site/karya/novel.html; then echo "GAGAL: bab belum terbit punya link"; exit 1; fi
+has novel/1.html 'Bab ini sedang ditulis'
+has karya/art.html 'Galeri sedang diisi'
 echo OK

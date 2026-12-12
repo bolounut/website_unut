@@ -1,0 +1,22 @@
+---
+layout: default
+css: novel
+---
+{% include header.html %}
+<main>
+  <article class="container page-wrap">
+    <span class="tag"><span data-lang-inline="id">Bab</span><span data-lang-inline="en">Chapter</span>&nbsp;{{ page.nomor }}</span>
+    <h1 data-lang-content="id">{{ page.title | escape }}</h1>
+    <h1 data-lang-content="en">{{ page.title_en | default: page.title | escape }}</h1>
+    <hr class="divider" />
+    {% if page.terbit %}
+    <div class="isi" data-lang-content="id">{{ content }}</div>
+    <div class="isi" data-lang-content="en">{% if page.body_en and page.body_en != "" %}{{ page.body_en | markdownify }}{% else %}{{ content }}{% endif %}</div>
+    {% else %}
+    <p class="lead" data-lang-content="id">Bab ini sedang ditulis.</p>
+    <p class="lead" data-lang-content="en">This chapter is being written.</p>
+    {% endif %}
+    <p><a href="{{ '/karya/novel.html' | relative_url }}"><span data-lang-inline="id">← Daftar bab</span><span data-lang-inline="en">← All chapters</span></a></p>
+  </article>
+</main>
+{% include footer.html %}
