@@ -41,4 +41,7 @@ has karya/art.html 'Galeri sedang diisi'
 ruby -ryaml -e 'n = YAML.load_file(".pages.yml")["content"].map { |c| c["name"] }; abort "GAGAL: koleksi #{n}" unless n == %w[tulisan bab art]'
 gone admin
 if grep -q newsletter-form _site/index.html; then echo "GAGAL: form mati masih ada"; exit 1; fi
+has karya/zz-uji.html 'assets/artikel.css'
+has novel/1.html 'assets/novel.css'
+has index.html '<title>Nisrina Fatinawati</title>'
 echo OK

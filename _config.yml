@@ -21,8 +21,8 @@ collections:
     permalink: /karya/:name.html
 defaults:
   - scope: { path: "", type: tulisan }
-    values: { layout: tulisan }
+    values: { layout: tulisan, css: artikel }
   - scope: { path: "", type: bab }
-    values: { layout: bab }
+    values: { layout: bab, css: novel }
   - scope: { path: "" }
     values: { image: /assets/avatar.jpg }
