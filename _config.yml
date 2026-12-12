@@ -1,0 +1,15 @@
+title: Nisrina Fatinawati
+description: Website tulisan Nisrina Fatinawati, ruang opini, puisi, cerpen, novel, dan art.
+lang: id
+url: https://bolounut.github.io
+baseurl: /website_unut
+timezone: Asia/Jakarta
+future: true
+plugins: [jekyll-seo-tag, jekyll-sitemap]
+kramdown:
+  input: GFM
+  hard_wrap: true
+exclude: [test, README.md, vendor]
+defaults:
+  - scope: { path: "" }
+    values: { image: /assets/avatar.jpg }
