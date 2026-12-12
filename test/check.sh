@@ -42,11 +42,18 @@ has karya/art.html 'Galeri sedang diisi'
 ruby -ryaml -e 'n = YAML.load_file(".pages.yml")["content"].map { |c| c["name"] }; abort "GAGAL: koleksi #{n}" unless n == %w[tulisan bab art]'
 gone admin
 if grep -q newsletter-form _site/index.html; then echo "GAGAL: form mati masih ada"; exit 1; fi
-has karya/zz-uji.html 'assets/artikel.css'
-has novel/1.html 'assets/novel.css'
+has karya/zz-uji.html 'assets/baca.css'
+has novel/1.html 'assets/baca.css'
 has index.html '<title>Nisrina Fatinawati</title>'
 if grep -qF '\<br' _site/karya/zz-uji.html; then echo "GAGAL: backslash hard break tampil di halaman"; exit 1; fi
 # tanpa awalan tanggal, tulisan berjudul "Novel" atau "Art" menimpa halaman daftar
 ruby -ryaml -e 'f = YAML.load_file(".pages.yml")["content"][0]["filename"]; abort "GAGAL: filename #{f}" unless f.start_with?("{year}-")'
 gone netlify.toml
+has index.html 'class="jendela"'
+has index.html 'id="tema"'
+has index.html 'data-warna="#9fd0bb"'
+has karya/zz-uji.html 'id="tema"'
+has karya/zz-uji.html 'class="artikel"'
+has 404.html 'id="tema"'
+has assets/lang.js 'tema'
 echo OK

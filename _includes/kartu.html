@@ -1,19 +1,9 @@
 {% assign t = include.t %}
-<article class="card">
-  <div class="card-tag {% case t.jenis %}{% when "puisi" %}tag-puisi{% when "cerpen" %}tag-cerita{% else %}tag-opini{% endcase %}">
-    {% include jenis.html jenis=t.jenis %}
-  </div>
-  <h3>
-    <a href="{{ t.url | relative_url }}" data-lang-content="id">{{ t.title | escape }}</a>
-    <a href="{{ t.url | relative_url }}" data-lang-content="en">{{ t.title_en | default: t.title | escape }}</a>
-  </h3>
-  <p data-lang-content="id">{{ t.ringkasan | escape }}</p>
-  <p data-lang-content="en">{{ t.ringkasan_en | default: t.ringkasan | escape }}</p>
-  <div class="meta">
-    {% if t.keterangan and t.keterangan != "" %}
-    <span data-lang-content="id">{{ t.keterangan | escape }}</span>
-    <span data-lang-content="en">{{ t.keterangan_en | default: t.keterangan | escape }}</span>
-    {% endif %}
-    <span>{% include tanggal.html tanggal=t.date %}</span>
-  </div>
-</article>
+{% case t.jenis %}{% when "cerpen" %}{% assign aura = "#c7c9f5" %}{% assign titik = "#8f93e0" %}{% when "puisi" %}{% assign aura = "#9fd0bb" %}{% assign titik = "#5fa98b" %}{% when "catatan" %}{% assign aura = "#f5d2ac" %}{% assign titik = "#d99a55" %}{% else %}{% assign aura = "#d995b1" %}{% assign titik = "#c8709a" %}{% endcase %}
+      <li><a class="karya" href="{{ t.url | relative_url }}" data-warna="{{ aura }}" style="--warna:{{ titik }}">
+        <h3><span data-lang-inline="id">{{ t.title | escape }}</span><span data-lang-inline="en">{{ t.title_en | default: t.title | escape }}</span></h3>
+        <p><span data-lang-inline="id">{{ t.ringkasan | escape }}</span><span data-lang-inline="en">{{ t.ringkasan_en | default: t.ringkasan | escape }}</span></p>
+        <div class="jenis"><strong>{% include jenis.html jenis=t.jenis %}</strong>
+          {% if t.keterangan and t.keterangan != "" %}<span data-lang-inline="id">{{ t.keterangan | escape }}</span><span data-lang-inline="en">{{ t.keterangan_en | default: t.keterangan | escape }}</span>
+          {% else %}{% include tanggal.html tanggal=t.date %}{% endif %}</div>
+      </a></li>

@@ -4,175 +4,63 @@ title: Nisrina Fatinawati
 description: "Website tulisan Nisrina Fatinawati — ruang opini, puisi, cerpen, novel, dan art."
 css: home
 ---
-  <a class="skip-link" href="#content">Skip to content</a>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="wadah">
+  <a class="merek" href="{{ '/' | relative_url }}"><img src="{{ '/assets/avatar.jpg' | relative_url }}" alt="">NisrinArt</a>
+  <div class="alat">
+    {% include tema.html %}
+    <button type="button" class="lang-btn" data-lang="id" aria-label="Bahasa Indonesia">ID</button>
+    <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+  </div>
+</header>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="{{ '/' | relative_url }}">
-        <div class="brand-mark">
-          <img src="{{ '/assets/avatar.jpg' | relative_url }}" alt="Foto profil Nisrina Fatinawati" width="48" height="48" />
-        </div>
-        <div>
-          <div class="brand-title">NisrinArt</div>
-          <p class="brand-subtitle" data-lang-content="id">Ruang kata, warna &amp; imajinasi</p>
-          <p class="brand-subtitle" data-lang-content="en">Space for words, art &amp; imagination</p>
-        </div>
-      </a>
-
-      <div class="nav-wrap">
-        <nav class="nav-links" aria-label="Navigasi utama" data-lang-content="id">
-          <a href="#home">Beranda</a>
-          <a href="#karya">Karya</a>
-          <a href="#tentang">Tentang</a>
-          <a href="#kontak">Kontak</a>
-        </nav>
-        <nav class="nav-links" aria-label="Main navigation" data-lang-content="en">
-          <a href="#home">Home</a>
-          <a href="#karya">Works</a>
-          <a href="#tentang">About</a>
-          <a href="#kontak">Contact</a>
-        </nav>
-        <div class="lang-toggle" role="group" aria-label="Pilih bahasa / Choose language">
-          <button class="lang-btn" data-lang="id" type="button" aria-label="Bahasa Indonesia" aria-pressed="false">ID</button>
-          <button class="lang-btn" data-lang="en" type="button" aria-label="English" aria-pressed="false">EN</button>
-        </div>
-      </div>
+<main id="content">
+  <section class="wadah pembuka">
+    <div>
+      <h1>Nisrina<br>Fatinawati</h1>
+      <p class="pengantar"><span data-lang-inline="id">Ruang kecil untuk opini yang jujur, puisi yang lembut, dan cerpen yang hangat.</span>
+<span data-lang-inline="en">A small space for honest opinions, gentle poetry, and warm short stories.</span></p>
+      <a class="mulai" href="#karya"><span data-lang-inline="id">Mulai membaca</span><span data-lang-inline="en">Start reading</span></a>
     </div>
-  </header>
+    <div class="jendela" aria-hidden="true"><img src="{{ '/assets/house.jpg' | relative_url }}" alt=""></div>
+  </section>
 
-  <main id="content">
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <h1 data-lang-content="id">Halo, Nisrina<br />Di sini!</h1>
-          <h1 data-lang-content="en">Hello,<br />Nisrina Here!</h1>
-          <p class="hero-copy" data-lang-content="id">Ruang kecil untuk opini yang jujur, puisi yang lembut, cerpen yang hangat, dan art yang tumbuh dari imajinasi sehari-hari.</p>
-          <p class="hero-copy" data-lang-content="en">A small space for honest opinions, gentle poetry, warm short stories, and art that grows from everyday imagination.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#karya" data-lang-content="id">Lihat karya terbaru</a>
-            <a class="btn btn-primary" href="#karya" data-lang-content="en">See latest works</a>
-            <a class="btn btn-secondary" href="#tentang" data-lang-content="id">Kenal lebih dekat</a>
-            <a class="btn btn-secondary" href="#tentang" data-lang-content="en">Get to know me</a>
-          </div>
-        </div>
-        <aside class="profile-card" aria-label="Profil Nisrina Fatinawati">
-          <div class="bubble bubble-a"></div>
-          <div class="bubble bubble-b"></div>
-          <div class="profile-photo">
-            <img src="{{ '/assets/avatar.jpg' | relative_url }}" alt="Nisrina Fatinawati" width="148" height="148" loading="lazy" />
-          </div>
-          <div class="profile-name">NISRINA FATINAWATI</div>
-          <p class="profile-tagline" data-lang-content="id">Penulis · Seniman · Pemimpi kecil yang suka buku dan es krim</p>
-          <p class="profile-tagline" data-lang-content="en">Writer · Artist · A tiny dreamer who loves books and ice cream</p>
-          <div class="badge-row">
-            <span class="badge">INFP</span>
-            <span class="badge">Opini</span>
-            <span class="badge">Puisi</span>
-            <span class="badge">Cerpen</span>
-            <span class="badge">Art</span>
-          </div>
-        </aside>
-      </div>
-    </section>
+  <section class="wadah" id="karya">
+    <h2><span data-lang-inline="id">Rak tulisan</span><span data-lang-inline="en">Writings</span></h2>
+    <ul>
+      {% assign daftar = site.tulisan | sort: "date" | reverse %}
+      {% for t in daftar %}{% include kartu.html t=t %}{% endfor %}
+      <li><a class="karya" href="{{ '/karya/novel.html' | relative_url }}" data-warna="#b9a7e8" style="--warna:#8a72c9">
+        <h3><span data-lang-inline="id">Rumah yang tumbuh dari halaman belakang</span><span data-lang-inline="en">The house that grew from the backyard</span></h3>
+        <p><span data-lang-inline="id">Cerita berseri yang bisa diikuti per bab.</span><span data-lang-inline="en">A serial story to follow chapter by chapter.</span></p>
+        <div class="jenis"><strong><span data-lang-inline="id">Novel</span><span data-lang-inline="en">Novel</span></strong><span data-lang-inline="id">Segera hadir</span><span data-lang-inline="en">Coming soon</span></div>
+      </a></li>
+      <li><a class="karya" href="{{ '/karya/art.html' | relative_url }}" data-warna="#f2b8a0" style="--warna:#d97f62">
+        <h3><span data-lang-inline="id">Sketsa kecil: es krim, buku, dan sore pastel</span><span data-lang-inline="en">Small sketches: ice cream, books, and pastel afternoons</span></h3>
+        <p><span data-lang-inline="id">Ilustrasi dan gambar ringan yang menemani tulisan.</span><span data-lang-inline="en">Illustrations and light drawings that keep the writing company.</span></p>
+        <div class="jenis"><strong><span data-lang-inline="id">Art</span><span data-lang-inline="en">Art</span></strong><span data-lang-inline="id">Segera hadir</span><span data-lang-inline="en">Coming soon</span></div>
+      </a></li>
+    </ul>
+  </section>
 
-    <section id="karya">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 data-lang-content="id">Rak Tulisan</h2>
-            <h2 data-lang-content="en">Works</h2>
-          </div>
-          <p data-lang-content="id">Dari opini yang menggigit pelan hingga puisi yang tinggal diam di kepala.</p>
-          <p data-lang-content="en">From opinions that bite softly to poetry that quietly stays in your head.</p>
-        </div>
-
-        <div class="cards">
-          {% assign daftar = site.tulisan | sort: "date" | reverse %}
-          {% for t in daftar %}{% include kartu.html t=t %}{% endfor %}
-
-          <article class="card">
-            <div class="card-tag tag-art">Art</div>
-            <h3>
-              <a href="{{ '/karya/art.html' | relative_url }}" data-lang-content="id">Sketsa kecil: es krim, buku, dan sore pastel</a>
-              <a href="{{ '/karya/art.html' | relative_url }}" data-lang-content="en">Small sketches: ice cream, books &amp; pastel afternoons</a>
-            </h3>
-            <p data-lang-content="id">Ruang untuk ilustrasi, moodboard, dan art ringan yang menyatu dengan tulisan.</p>
-            <p data-lang-content="en">Space for illustrations, moodboards, and gentle art that blends with writing.</p>
-            <div class="meta">
-              <span>Visual diary</span>
-              <span>Coming soon</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-tag tag-cerita">
-              <span data-lang-inline="id">Novel</span><span data-lang-inline="en">Novel</span>
-            </div>
-            <h3>
-              <a href="{{ '/karya/novel.html' | relative_url }}" data-lang-content="id">Rumah yang tumbuh dari halaman belakang</a>
-              <a href="{{ '/karya/novel.html' | relative_url }}" data-lang-content="en">The house that grew from the backyard</a>
-            </h3>
-            <p data-lang-content="id">Serial novel yang bisa diikuti per bab — cocok untuk pembaca yang suka cerita perlahan.</p>
-            <p data-lang-content="en">A serial novel readable chapter by chapter — for readers who love a slow story.</p>
-            <div class="meta">
-              <span>Chapter series</span>
-              <span>Coming soon</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container feature-layout">
-        <div class="feature-panel">
-          <p class="quote" data-lang-content="id">"Di sini, tulisan tidak perlu berteriak untuk didengar. Ia cukup jujur, cukup halus, lalu menetap."</p>
-          <p class="quote" data-lang-content="en">"Here, writing doesn't need to shout to be heard. It only needs to be honest, gentle, then stay."</p>
-          <ul class="soft-list">
-            <li><span class="icon-dot">📚</span><span data-lang-content="id">Opini, puisi, cerpen, bab novel dalam satu rumah digital.</span><span data-lang-content="en">Opinions, poetry, short stories, novel chapters — one digital home.</span></li>
-            <li><span class="icon-dot">🧸</span><span data-lang-content="id">Estetika soft pastel dengan karakter visual yang personal.</span><span data-lang-content="en">Soft pastel aesthetic with a personal visual character.</span></li>
-            <li><span class="icon-dot">🍦</span><span data-lang-content="id">Toggle bahasa Indonesia / Inggris tersedia di seluruh halaman.</span><span data-lang-content="en">Indonesian / English language toggle available across all pages.</span></li>
-            <li><span class="icon-dot">🌳</span><span data-lang-content="id">Struktur siap berkembang ke dashboard atau CMS nanti.</span><span data-lang-content="en">Structure ready to grow into a dashboard or CMS later.</span></li>
-          </ul>
-        </div>
-        <article class="about-card" id="tentang">
-          <div class="eyebrow">
-            <span data-lang-inline="id">Tentang</span>
-            <span data-lang-inline="en">About</span>
-          </div>
-          <h2 data-lang-content="id">Hei, Nisrina<br />Di sini!</h2>
-          <h2 data-lang-content="en">Hey, Nisrina<br />Here!</h2>
-          <p data-lang-content="id">Nisrina Fatinawati menulis seperti seseorang yang sedang merapikan kelopak bunga di meja kayu: telaten, lembut, dan diam-diam penuh arah.</p>
-          <p data-lang-content="en">Nisrina Fatinawati writes like someone carefully arranging flower petals on a wooden table: patient, gentle, and quietly purposeful.</p>
-          <p data-lang-content="id">Website ini dibuat sebagai rumah untuk opini, puisi, cerpen, novel, dan art yang tumbuh dari imajinasi dan pengalaman sehari-hari.</p>
-          <p data-lang-content="en">This website was built as a home for opinions, poetry, short stories, novels, and art that grow from daily imagination and experience.</p>
-          <div class="pill-row">
-            <span class="pill" data-lang-content="id">Pastel &amp; putih</span>
-            <span class="pill" data-lang-content="en">Pastel &amp; white</span>
-            <span class="pill" data-lang-content="id">Colorful tapi soft</span>
-            <span class="pill" data-lang-content="en">Colorful yet soft</span>
-            <span class="pill">INFP energy</span>
-            <span class="pill">🧸 🍦 📚 🌳 🐱</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="kontak">
-      <div class="container">
-        <div class="newsletter">
-          <h2 data-lang-content="id">Ruang ini tumbuh pelan-pelan.</h2>
-          <h2 data-lang-content="en">This space grows slowly.</h2>
-          <p data-lang-content="id">Karya baru akan hadir di sini satu per satu. Mampir lagi, ya.</p>
-          <p data-lang-content="en">New pieces will arrive here one at a time. Come back soon.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-box">
-      <p data-lang-content="id">© 2026 Nisrina Fatinawati. Dibuat untuk rumah kata yang lembut dan hidup.</p>
-      <p data-lang-content="en">© 2026 Nisrina Fatinawati. Built for a gentle, living home of words.</p>
+  <section class="wadah tentang">
+    <blockquote>
+      <span data-lang-inline="id">Di sini, tulisan tidak perlu berteriak untuk didengar. Ia cukup jujur, cukup halus, lalu menetap.</span>
+      <span data-lang-inline="en">Here, writing doesn't need to shout to be heard. It only needs to be honest and gentle, then it stays.</span>
+    </blockquote>
+    <div>
+      <p><span data-lang-inline="id">Nisrina Fatinawati menulis seperti seseorang yang sedang merapikan kelopak bunga di meja kayu: telaten, lembut, dan diam-diam penuh arah.</span><span data-lang-inline="en">Nisrina Fatinawati writes like someone arranging flower petals on a wooden table: patient, gentle, and quietly purposeful.</span></p>
+      <p><span data-lang-inline="id">Penulis, seniman, pemimpi kecil yang suka buku dan es krim.</span><span data-lang-inline="en">Writer, artist, a tiny dreamer who loves books and ice cream.</span></p>
     </div>
-  </footer>
+  </section>
+</main>
+
+<footer><div class="wadah">© 2026 Nisrina Fatinawati</div></footer>
+
+<script>
+document.querySelectorAll("[data-warna]").forEach(function (a) {
+  function nyala() { document.documentElement.style.setProperty("--aura", a.dataset.warna); }
+  a.addEventListener("pointerenter", nyala);
+  a.addEventListener("focus", nyala);
+});
+</script>

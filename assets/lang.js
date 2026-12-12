@@ -22,3 +22,13 @@
   try { saved = localStorage.getItem("lang"); } catch (e) {}
   show(saved === "en" ? "en" : "id");
 })();
+
+(function () {
+  var t = document.getElementById("tema");
+  if (!t) return;
+  t.addEventListener("click", function () {
+    var akar = document.documentElement;
+    akar.dataset.tema = akar.dataset.tema === "malam" ? "siang" : "malam";
+    try { localStorage.setItem("tema", akar.dataset.tema); } catch (e) {}
+  });
+})();
