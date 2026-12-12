@@ -10,8 +10,8 @@ binding = "ASSETS"
 # Isi setelah langkah di README. Tanpa TEAM dan AUD, API menolak semua orang.
 [vars]
 REPO = "bolounut/website_unut"
-TEAM = ""
-AUD = ""
+TEAM = "royal-brook-c260.cloudflareaccess.com"
+AUD = "ed22e848be2e98495763c576a09ee55b3b0ac6e802c72c5ad85ce6b088e14389"
 
 [[kv_namespaces]]
 binding = "DRAF"
