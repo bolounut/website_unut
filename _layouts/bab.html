@@ -9,8 +9,8 @@ layout: default
     <h1 data-lang-content="en">{{ page.title_en | default: page.title | escape }}</h1>
     <hr class="divider" />
     {% if page.terbit %}
-    <div class="isi" data-lang-content="id">{{ content }}</div>
-    <div class="isi" data-lang-content="en">{% if page.body_en and page.body_en != "" %}{{ page.body_en | markdownify }}{% else %}{{ content }}{% endif %}</div>
+    <div class="isi" data-lang-content="id">{{ content | replace: '\<br />', '<br />' }}</div>
+    <div class="isi" data-lang-content="en">{% if page.body_en and page.body_en != "" %}{{ page.body_en | markdownify | replace: '\<br />', '<br />' }}{% else %}{{ content | replace: '\<br />', '<br />' }}{% endif %}</div>
     {% else %}
     <p class="lead" data-lang-content="id">Bab ini sedang ditulis.</p>
     <p class="lead" data-lang-content="en">This chapter is being written.</p>

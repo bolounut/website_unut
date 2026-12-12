@@ -21,8 +21,8 @@ layout: default
     {% endif %}
     <hr class="divider" />
     {% if page.gambar and page.gambar != "" %}<img class="gambar-utama" src="{{ page.gambar | escape }}" alt="{{ page.title | escape }}" />{% endif %}
-    <div class="isi" data-lang-content="id">{{ content }}</div>
-    <div class="isi" data-lang-content="en">{% if page.body_en and page.body_en != "" %}{{ page.body_en | markdownify }}{% else %}{{ content }}{% endif %}</div>
+    <div class="isi" data-lang-content="id">{{ content | replace: '\<br />', '<br />' }}</div>
+    <div class="isi" data-lang-content="en">{% if page.body_en and page.body_en != "" %}{{ page.body_en | markdownify | replace: '\<br />', '<br />' }}{% else %}{{ content | replace: '\<br />', '<br />' }}{% endif %}</div>
   </article>
 </main>
 {% include footer.html %}

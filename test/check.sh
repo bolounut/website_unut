@@ -14,7 +14,8 @@ gambar: /website_unut/assets/uploads/uji.jpg
 published: true
 ---
 baris satu
-baris dua
+baris dua\
+baris tiga
 MD
 printf -- '---\ntitle: Draf\njenis: opini\ndate: 2026-01-01\npublished: false\n---\nrahasia\n' > _tulisan/zz-draf.md
 jekyll build --strict_front_matter
@@ -44,4 +45,7 @@ if grep -q newsletter-form _site/index.html; then echo "GAGAL: form mati masih a
 has karya/zz-uji.html 'assets/artikel.css'
 has novel/1.html 'assets/novel.css'
 has index.html '<title>Nisrina Fatinawati</title>'
+if grep -qF '\<br' _site/karya/zz-uji.html; then echo "GAGAL: backslash hard break tampil di halaman"; exit 1; fi
+# tanpa awalan tanggal, tulisan berjudul "Novel" atau "Art" menimpa halaman daftar
+ruby -ryaml -e 'f = YAML.load_file(".pages.yml")["content"][0]["filename"]; abort "GAGAL: filename #{f}" unless f.start_with?("{year}-")'
 echo OK

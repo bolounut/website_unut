@@ -8,7 +8,7 @@ content:
     label: Tulisan
     type: collection
     path: _tulisan
-    filename: '{primary}.md'
+    filename: '{year}-{month}-{day}-{primary}.md'
     view: { primary: title, fields: [title, jenis, date, published], sort: [date], default: { sort: date, order: desc } }
     fields:
       - { name: title, label: Judul, type: string, required: true }
