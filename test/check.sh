@@ -48,4 +48,5 @@ has index.html '<title>Nisrina Fatinawati</title>'
 if grep -qF '\<br' _site/karya/zz-uji.html; then echo "GAGAL: backslash hard break tampil di halaman"; exit 1; fi
 # tanpa awalan tanggal, tulisan berjudul "Novel" atau "Art" menimpa halaman daftar
 ruby -ryaml -e 'f = YAML.load_file(".pages.yml")["content"][0]["filename"]; abort "GAGAL: filename #{f}" unless f.start_with?("{year}-")'
+gone netlify.toml
 echo OK

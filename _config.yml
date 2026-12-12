@@ -9,7 +9,7 @@ plugins: [jekyll-seo-tag, jekyll-sitemap]
 kramdown:
   input: GFM
   hard_wrap: true
-exclude: [test, README.md, vendor]
+exclude: [test, README.md, vendor, netlify.toml]
 collections:
   bab:
     output: true

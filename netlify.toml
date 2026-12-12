@@ -1,0 +1,6 @@
+# Situs utama ada di GitHub Pages. Netlify tidak menjalankan Jekyll, jadi semua pengunjung dialihkan.
+[[redirects]]
+  from = "/*"
+  to = "https://bolounut.github.io/website_unut/:splat"
+  status = 302
+  force = true
