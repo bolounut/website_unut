@@ -39,4 +39,6 @@ if grep -q 'href="/website_unut/novel/1.html"' _site/karya/novel.html; then echo
 has novel/1.html 'Bab ini sedang ditulis'
 has karya/art.html 'Galeri sedang diisi'
 ruby -ryaml -e 'n = YAML.load_file(".pages.yml")["content"].map { |c| c["name"] }; abort "GAGAL: koleksi #{n}" unless n == %w[tulisan bab art]'
+gone admin
+if grep -q newsletter-form _site/index.html; then echo "GAGAL: form mati masih ada"; exit 1; fi
 echo OK
