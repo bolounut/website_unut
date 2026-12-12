@@ -8,7 +8,7 @@ css: home
 <header class="wadah">
   <a class="merek" href="{{ '/' | relative_url }}"><img src="{{ '/assets/avatar.jpg' | relative_url }}" alt="">NisrinArt</a>
   <div class="alat">
-    <button type="button" id="tema"><span class="ke-malam"><span data-lang-inline="id">Mode malam</span><span data-lang-inline="en">Night mode</span></span><span class="ke-siang"><span data-lang-inline="id">Mode siang</span><span data-lang-inline="en">Day mode</span></span></button>
+    {% include tema.html %}
     <button type="button" class="lang-btn" data-lang="id" aria-label="Bahasa Indonesia">ID</button>
     <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
   </div>
@@ -58,11 +58,6 @@ css: home
 <footer><div class="wadah">© 2026 Nisrina Fatinawati</div></footer>
 
 <script>
-document.getElementById("tema").addEventListener("click", function () {
-  var akar = document.documentElement;
-  akar.dataset.tema = akar.dataset.tema === "malam" ? "siang" : "malam";
-  try { localStorage.setItem("tema", akar.dataset.tema); } catch (e) {}
-});
 document.querySelectorAll("[data-warna]").forEach(function (a) {
   function nyala() { document.documentElement.style.setProperty("--aura", a.dataset.warna); }
   a.addEventListener("pointerenter", nyala);

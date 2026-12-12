@@ -8,9 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23d995b1'/><stop offset='100%25' stop-color='%23b9d8cb'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><text x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='serif' font-size='20' font-weight='700' fill='white'>N</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ '/assets/' | append: page.css | append: '.css' | relative_url }}" />
-  {% if page.css == "home" %}
+  <link rel="stylesheet" href="{% if page.css == 'home' %}{{ '/assets/home.css' | relative_url }}{% else %}{{ '/assets/baca.css' | relative_url }}{% endif %}" />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Outfit:wght@300;400&display=swap" rel="stylesheet" />
   <script>
     // dipasang sebelum halaman tampil supaya mode malam tidak berkedip putih
@@ -19,9 +17,8 @@
       document.documentElement.dataset.tema = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "malam" : "siang");
     })();
   </script>
-  {% endif %}
 </head>
-<body>
+<body class="{{ page.css }}">
 {{ content }}
 <script src="{{ '/assets/lang.js' | relative_url }}"></script>
 </body>
