@@ -56,4 +56,5 @@ has karya/zz-uji.html 'id="tema"'
 has karya/zz-uji.html 'class="artikel"'
 has 404.html 'id="tema"'
 has assets/lang.js 'tema'
+gone dashboard
 echo OK
